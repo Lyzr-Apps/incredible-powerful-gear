@@ -1,0 +1,20 @@
+{
+  "agent_name": "Greeting Agent",
+  "agent_id": "698d927df5a7bcee1650d8df",
+  "description": "Generates warm, personalized greetings based on user's name. Creates contextual, friendly messages that make users feel welcomed.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "greeting": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "greeting": "The personalized greeting message",
+      "timestamp": "ISO 8601 timestamp when the greeting was generated"
+    }
+  }
+}

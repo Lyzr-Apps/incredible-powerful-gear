@@ -1,0 +1,62 @@
+{
+  "workflow": {
+    "name": "Greeting Application",
+    "description": "Simple greeting application that generates warm, personalized greetings based on user names",
+    "pattern": "single_agent",
+    "created_at": "2026-02-12"
+  },
+  "agents": [
+    {
+      "agent_id": "698d927df5a7bcee1650d8df",
+      "name": "Greeting Agent",
+      "type": "text",
+      "description": "Generates warm, personalized greetings based on user's name",
+      "model": "gpt-4o",
+      "provider": "OpenAI",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "knowledge_base": false,
+        "tools": false
+      },
+      "response_schema_file": "response_schemas/greeting_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [],
+  "schedules": [],
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input (Name)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "greeting_agent",
+        "type": "Agent",
+        "label": "Greeting Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Personalized Greeting",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "greeting_agent"
+      },
+      {
+        "source": "greeting_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}
